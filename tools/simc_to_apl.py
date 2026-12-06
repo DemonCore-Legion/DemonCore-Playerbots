@@ -68,7 +68,7 @@ def read_parts(path):
 
 def keep(line):
     line = line.strip()
-    return line.startswith("talents=") or line.startswith("spec=") or re.match(r"^actions(\.[a-z_0-9]+)?\+?=", line)
+    return line.startswith("talents=") or line.startswith("spec=") or re.match(r"^actions(\.[A-Za-z0-9_]+)?\+?=", line)
 
 def main():
     if len(sys.argv) != 2:
