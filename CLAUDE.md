@@ -759,6 +759,9 @@ Vengeance) keep the module's own lists, to be done by hand later.
   (spec id from the file name table in the script) -> `apl/<Class>_<Spec>.simc` (with a `spec_id=` line) and the
   generated `src/combat/AplProfiles.cpp` (one string literal per line: MSVC limits single literals to ~16 KB).
   28 specs, 31-139 action lines each.
+  Survival lost `CDs`, `biteTrigger`, `bitePhase`, and `mokMaintain` because the generator filtered out
+  uppercase letters in list names. Preserve their case when exporting and verify every called list exists
+  in both the `.simc` profile and `AplProfiles.cpp`. The restored lines come from SimC `release-735-01`.
 - `src/combat/BotApl.*`, the interpreter. Startup (`OnStartup` -> `BotApl::Initialize(Playerbots.Rotation.
   Directory)`): parses every profile once (lines `actions[.list](+)=a,opt=v/b...`, actions split on `/`, options on
   `,`), then files of the folder (`spec_id=` or SimC class + `spec=` lines) replace their spec's profile; one scan
